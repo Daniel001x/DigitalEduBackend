@@ -1,13 +1,15 @@
 // db/config.js
 const mongoose = require("mongoose");
+const {DB_NAME} = require("../src/constant.js");
 
 const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
-    console.log("MongoDB connected successfully");
+     const connectionInstance = await mongoose.connect(`${process.env.MONGODB_URI}/${DB_NAME}`)
+     
+    console.log(` \n MongoDB connected ! DB host: 
+    ${connectionInstance.connection.host}`);
+     
+
   } catch (err) {
     console.error("MongoDB connection error:", err.message);
     process.exit(1);
